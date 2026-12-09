@@ -379,14 +379,11 @@ public class MessageService {
 
                 if (memberUserId.equals(senderUserId)) {
 
-                    // Sender's other active devices.
-                    if (!device.getId().equals(senderDeviceId)) {
-
-                        targets.put(
-                                device.getId(),
-                                DeliveryPurpose.SENDER_SYNC
-                        );
-                    }
+                    // All sender devices, including the device sending the message.
+                    targets.put(
+                            device.getId(),
+                            DeliveryPurpose.SENDER_SYNC
+                    );
 
                 } else {
 
@@ -398,6 +395,7 @@ public class MessageService {
                 }
             }
         }
+
 
         if (targets.isEmpty()) {
 
